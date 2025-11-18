@@ -1,0 +1,278 @@
+@charset "UTF-8";
+
+body{
+	font-family:"メイリオ",Meiryo,"ヒラギノ角ゴ Pro W3",Helvetica,sans-serif;
+	
+	
+	position: relative;
+	overflow-x: hidden;
+	height: auto;
+	/* background:url(../images/bg.gif); */
+	background-color: black;
+	color:white;
+	
+	
+}
+
+#header{
+	height:100px;
+	width:1000px;
+	display:block;
+	margin:0 auto;
+	position: relative;
+	
+
+}
+
+#add{
+	position: absolute;
+
+	height:62px;
+	width:247px;
+	width:524px;
+	display:block;
+/* 	background:url(../images/add.png) no-repeat; */
+	/* background-position:0px 10px; */
+	/* text-indent:-9999px; */
+	right: 72px;
+	top:30px;
+}
+
+div#header div#add a img.button{
+margin-left: 10px;
+background-color: white;
+}
+
+
+#fb{
+	position: absolute;
+
+	height:62px;
+	width:62px;
+	display:block;
+/* 	background:url(../images/add.png) no-repeat; */
+	/* background-position:0px 10px; */
+	/* text-indent:-9999px; */
+	right: 0px;
+	top:30px;
+}
+
+#site_logo{
+	/* width: 100px; */
+	height: 125px;
+	/* background: url(../images/logo.jpg) left top no-repeat; */
+	/* display: none; */
+	z-index: 99;
+	position: absolute;
+	left: 0;
+	/* top: -220; */
+	/* box-shadow:0px 3px 5px #333; */
+	/* text-indent: -9999px; */
+}
+
+
+
+#mainImageArea {
+	height:0px;
+	width:100%;
+	display:block;
+	z-index: 2;
+	background: black;
+}
+
+
+#mainImage{
+	width:1000px;
+	height:550px;
+	display:none;
+	margin:0 auto;
+	background:url(../images/mainImage.jpg) left top no-repeat;
+	text-indent: -9999px;
+	z-index: 3;
+	margin-top: 20px;
+}
+
+#mainContent{
+	width:1000px;
+	height:auto;
+	margin:40px auto;
+	display:none;
+}
+
+
+#seasonColmn{
+	width:1000px;
+	height:auto;
+	float:left;
+	display:block;
+	overflow: hidden;
+}
+
+
+
+#seasonColmn h1{
+	font-size: 24px;
+	border-bottom: 1px solid white;
+	width:950px;
+	height:40px;
+	overflow:hidden;
+	display:block;
+	padding-left: 49px;
+	padding-top: 10px;
+	background:url(../images/r_logo.png) left  no-repeat;
+	margin-bottom:30px;
+	background-position: left center;	
+}
+
+#seasonColmn .caps{
+	font-size: 12px;
+	margin-left: 10px;
+}
+
+.title{
+	font-size: 16px;
+	color: white;
+	border-bottom: 1px solid white;
+	margin-top: 20px;
+	display: block;
+	font-weight: bold;
+}
+
+.menuName{
+	color:#666;
+	font-size:15px;
+
+	height: auto;
+	width:662px;
+	border-bottom:1px dotted #666;
+	display:block;
+	margin-bottom:10px;
+	padding-bottom: 5px;
+	padding-left: 10px;
+	line-height: 1.6em;
+	border-left: 8px solid #666;
+
+}
+
+#seasonColmn .box{
+	width:430px;
+	height:auto;
+	font-size:12px;
+	display:block;
+	
+	line-height: 1.5em;
+	color:#999;
+	float: left;
+	margin-right: 50px;
+	height: 640px;
+	overflow: hidden;
+}
+#seasonColmn .box img{
+ margin-bottom: 20px;
+}
+#seasonColmn .box a{
+color: #666;
+text-decoration: underline;
+}
+
+.titleText{
+	width:1000px;
+	font-size: 20px;
+	width:1000px;
+	height:40px;
+	border-bottom: 1px solid black;
+	overflow:hidden;
+	display:block;
+
+	margin: 200px 0 40px 0;
+
+	padding-left: 39px;
+	padding-top: 10px;
+	background:url(../images/r_logo.png) left  no-repeat;
+	background-position: left center;
+	font-family: 'Playfair Display', arial, serif;
+}
+
+.leftImg{
+	float:left;
+	margin-right:30px;
+	margin-bottom: 10px;
+}
+
+.lightText{
+	line-height: 2em;
+	margin-left: 530px;
+	margin-bottom: 0;
+	margin-right: 0;
+	margin-top: 0px;
+	padding-top: 20px;
+	width:480px;
+	height:auto;
+	font-size: 12px;
+	display:block;
+	color:#666;
+	border-top: 1px dotted #666;	
+}
+
+#footer{
+	width: 100%;
+	height: 180px;
+	background: #222;
+	margin-top: 100px;
+	color: white;
+	font-size: 12px;
+	text-align: center;
+	padding-top: 20px;
+}
+
+#footer a{
+color: white;
+}
+
+.centerimg{
+	margin: 0 auto;
+	text-align: center;
+	display: block;
+}
+
+.newWindow,.dload{
+float: right;
+display: block;
+background: white;
+color: black;
+padding: 5px;
+font-size: 12px;
+margin-left: 15px;
+}
+
+ul#pdfDown{
+width: 1000px;
+margin: 0 auto;
+}
+
+ul#pdfDown li{
+float: left;
+}
+
+ul#pdfDown li a{
+
+display: block;
+
+color: white;
+
+font-size: 12px;
+margin-right: 35px;
+margin-bottom: 35px;
+border: 1px solid #666;
+}
+
+html.mac.firefox.firefox3.gecko.gecko3 body#pagetop div#wrap div#footer a{
+color: red;
+}
+
+
+#footer a{
+color: #FF3366;
+}
+
+

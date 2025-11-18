@@ -1,0 +1,10 @@
+@charset "UTF-8";
+/* CSS Document */
+
+/*-----------------------------------------------clearfixcode*/
+.clearfix:after{
+content: url(pixel.gif); display: block; clear: both; height: 0; }
+.clearfix { display: inline-block; }
+.clearfix { display: block; }
+
+
