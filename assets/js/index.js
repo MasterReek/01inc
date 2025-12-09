@@ -1,30 +1,30 @@
- var W = $(window).width();
+var W = window.innerWidth || document.documentElement.clientWidth;
 
-
-$(document).ready( function() {
+// DOMContentLoaded イベントで初期化
+document.addEventListener('DOMContentLoaded', function() {
 
     // ロゴの分割エフェクト
     var logoElements = [];
     
     function initLogoSplitEffect() {
-        $('.logo-split').each(function() {
-            var $logo = $(this);
-            var $container = $logo.find('.logo-container');
-            var $top = $logo.find('.logo-top');
-            var $bottom = $logo.find('.logo-bottom');
-            var $topImg = $top.find('img');
-            var $bottomImg = $bottom.find('img');
+        var logoSplits = document.querySelectorAll('.logo-split');
+        logoSplits.forEach(function(logo) {
+            var container = logo.querySelector('.logo-container');
+            var top = logo.querySelector('.logo-top');
+            var bottom = logo.querySelector('.logo-bottom');
+            var topImg = top ? top.querySelector('img') : null;
+            var bottomImg = bottom ? bottom.querySelector('img') : null;
             
             // 背景画像を使っているかどうかを判定
-            var isBackgroundImage = $topImg.length === 0;
+            var isBackgroundImage = !topImg || !bottomImg;
             
             var logoData = {
-                $logo: $logo,
-                $container: $container,
-                $top: $top,
-                $bottom: $bottom,
-                $topImg: $topImg,
-                $bottomImg: $bottomImg,
+                logo: logo,
+                container: container,
+                top: top,
+                bottom: bottom,
+                topImg: topImg,
+                bottomImg: bottomImg,
                 imgHeight: 0,
                 halfHeight: 0,
                 setup: false,
@@ -46,7 +46,7 @@ $(document).ready( function() {
                     tempImg.onload = function() {
                         var imgWidth = tempImg.width;
                         var imgHeight = tempImg.height;
-                        var containerWidth = $container.width();
+                        var containerWidth = container ? container.offsetWidth : 0;
                         
                         if (containerWidth === 0) {
                             setTimeout(setupSplit, 100);
@@ -57,7 +57,9 @@ $(document).ready( function() {
                         var aspectRatio = imgHeight / imgWidth;
                         var calculatedHeight = containerWidth * aspectRatio;
                         
-                        $container.css('height', calculatedHeight + 'px');
+                        if (container) {
+                            container.style.height = calculatedHeight + 'px';
+                        }
                         
                         var halfHeight = calculatedHeight / 2;
                         logoData.imgHeight = calculatedHeight;
@@ -71,9 +73,14 @@ $(document).ready( function() {
                     
                     tempImg.onerror = function() {
                         // 画像の読み込みに失敗した場合、デフォルト値を使用
-                        var containerWidth = $container.width() || 15 * $(window).width() / 100;
+                        var containerWidth = container ? container.offsetWidth : 0;
+                        if (containerWidth === 0) {
+                            containerWidth = 15 * (window.innerWidth || document.documentElement.clientWidth) / 100;
+                        }
                         var estimatedHeight = containerWidth * 1.5; // 仮のアスペクト比
-                        $container.css('height', estimatedHeight + 'px');
+                        if (container) {
+                            container.style.height = estimatedHeight + 'px';
+                        }
                         logoData.imgHeight = estimatedHeight;
                         logoData.halfHeight = estimatedHeight / 2;
                         logoData.setup = true;
@@ -89,9 +96,14 @@ $(document).ready( function() {
                     // タイムアウト処理
                     setTimeout(function() {
                         if (!logoData.setup) {
-                            var containerWidth = $container.width() || 15 * $(window).width() / 100;
+                            var containerWidth = container ? container.offsetWidth : 0;
+                            if (containerWidth === 0) {
+                                containerWidth = 15 * (window.innerWidth || document.documentElement.clientWidth) / 100;
+                            }
                             var estimatedHeight = containerWidth * 1.5; // 仮のアスペクト比
-                            $container.css('height', estimatedHeight + 'px');
+                            if (container) {
+                                container.style.height = estimatedHeight + 'px';
+                            }
                             logoData.imgHeight = estimatedHeight;
                             logoData.halfHeight = estimatedHeight / 2;
                             logoData.setup = true;
@@ -101,7 +113,7 @@ $(document).ready( function() {
                     }, 1000);
                 } else {
                     // img要素の場合：画像の高さを基準に分割
-                    var imgHeight = $topImg.height() || $topImg[0].naturalHeight || $topImg[0].height;
+                    var imgHeight = topImg.offsetHeight || topImg.naturalHeight || topImg.height || 0;
                     
                     if (imgHeight === 0 || !imgHeight) {
                         setTimeout(setupSplit, 100);
@@ -114,54 +126,56 @@ $(document).ready( function() {
                     logoData.setup = true;
                     
                     // コンテナの高さを設定
-                    $container.css('height', imgHeight + 'px');
+                    if (container) {
+                        container.style.height = imgHeight + 'px';
+                    }
                     
                     // 上下のパーツの高さを設定
-                    $top.css({
-                        'height': halfHeight + 'px',
-                        'overflow': 'hidden',
-                        'position': 'relative'
-                    });
-                    $bottom.css({
-                        'height': halfHeight + 'px',
-                        'overflow': 'hidden',
-                        'position': 'relative'
-                    });
+                    if (top) {
+                        top.style.height = halfHeight + 'px';
+                        top.style.overflow = 'hidden';
+                        top.style.position = 'relative';
+                    }
+                    if (bottom) {
+                        bottom.style.height = halfHeight + 'px';
+                        bottom.style.overflow = 'hidden';
+                        bottom.style.position = 'relative';
+                    }
                     
                     // 画像の位置を調整（上下に分割）
-                    $topImg.css({
-                        'margin-top': '0',
-                        'display': 'block',
-                        'width': '100%',
-                        'height': 'auto'
-                    });
+                    if (topImg) {
+                        topImg.style.marginTop = '0';
+                        topImg.style.display = 'block';
+                        topImg.style.width = '100%';
+                        topImg.style.height = 'auto';
+                    }
                     
-                    $bottomImg.css({
-                        'margin-top': '-' + halfHeight + 'px',
-                        'display': 'block',
-                        'width': '100%',
-                        'height': 'auto'
-                    });
+                    if (bottomImg) {
+                        bottomImg.style.marginTop = '-' + halfHeight + 'px';
+                        bottomImg.style.display = 'block';
+                        bottomImg.style.width = '100%';
+                        bottomImg.style.height = 'auto';
+                    }
                 }
             }
             
             // 画像の読み込み完了を監視（img要素がある場合のみ）
             if (!isBackgroundImage) {
                 function checkImageLoad() {
-                    if ($topImg[0].complete && $bottomImg[0].complete) {
+                    if (topImg.complete && bottomImg.complete) {
                         setTimeout(setupSplit, 50);
                     } else {
-                        $topImg.on('load', function() {
+                        topImg.addEventListener('load', function() {
                             setTimeout(setupSplit, 50);
                         });
                         
-                        $bottomImg.on('load', function() {
+                        bottomImg.addEventListener('load', function() {
                             setTimeout(setupSplit, 50);
                         });
                     }
                 }
                 
-                if ($topImg[0].complete && $bottomImg[0].complete) {
+                if (topImg.complete && bottomImg.complete) {
                     setTimeout(setupSplit, 50);
                 } else {
                     checkImageLoad();
@@ -189,7 +203,8 @@ $(document).ready( function() {
     // アニメーションループ
     function animateLogos() {
         // 441px以下の場合はアニメーションを無効化
-        if ($(window).width() <= 441) {
+        var windowWidth = window.innerWidth || document.documentElement.clientWidth;
+        if (windowWidth <= 441) {
             requestAnimationFrame(animateLogos);
             return;
         }
@@ -215,8 +230,12 @@ $(document).ready( function() {
                 logoData.currentOffsetX = newOffsetX;
                 
                 // 上下のパーツを逆方向にずらす
-                logoData.$top.css('transform', 'translateX(' + newOffsetX + 'px)');
-                logoData.$bottom.css('transform', 'translateX(' + (-newOffsetX) + 'px)');
+                if (logoData.top) {
+                    logoData.top.style.transform = 'translateX(' + newOffsetX + 'px)';
+                }
+                if (logoData.bottom) {
+                    logoData.bottom.style.transform = 'translateX(' + (-newOffsetX) + 'px)';
+                }
             }
         });
         
@@ -228,9 +247,10 @@ $(document).ready( function() {
     requestAnimationFrame(animateLogos);
     
     // 画面全体のマウス移動イベント
-    $(document).on('mousemove', function(e) {
+    document.addEventListener('mousemove', function(e) {
         // 441px以下の場合はアニメーションを無効化
-        if ($(window).width() <= 441) {
+        var windowWidth = window.innerWidth || document.documentElement.clientWidth;
+        if (windowWidth <= 441) {
             return;
         }
         
@@ -240,19 +260,18 @@ $(document).ready( function() {
         logoElements.forEach(function(logoData) {
             if (!logoData.setup) return;
             
-            var $logo = logoData.$logo;
-            var offset = $logo.offset();
-            var logoWidth = $logo.width();
-            var logoHeight = $logo.height();
+            var logo = logoData.logo;
+            var rect = logo.getBoundingClientRect();
+            var logoWidth = rect.width;
+            var logoHeight = rect.height;
             
-            if (!offset || !logoWidth || !logoHeight) return;
+            if (!rect || !logoWidth || !logoHeight) return;
             
             // ロゴの中心位置を計算
-            var centerX = offset.left + logoWidth / 2;
-            var centerY = offset.top + logoHeight / 2;
+            var centerX = rect.left + logoWidth / 2;
+            var centerY = rect.top + logoHeight / 2;
             
             // 画面の中心位置を計算（左右対称にするため）
-            var windowWidth = $(window).width();
             var screenCenterX = windowWidth / 2;
             
             // マウス位置を画面の中心からの相対位置に変換
@@ -283,109 +302,136 @@ $(document).ready( function() {
     // ロゴの分割エフェクトを初期化
     initLogoSplitEffect();
     
-  $('#dmenu')
-    // マウスポインターが画像に乗った時の動作
-    .mouseover(function(e) {
-      $('#productBar').addClass('active');
-    })
-
-    $('#bgndVideo,#mainCont')
-    // マウスポインターが画像に乗った時の動作
-    .mouseover(function(e) {
-      $('#productBar').removeClass('active');
-    })
-  
-  	var options = { 
-		videoId: '1f0yknwSDr8',
-		//videoId: 'ab0TSkLe-E0',
-		start: 3, 
-		muteButtonClass: 'tubular-mute',
-		
-		/*
-		ratio: 16/9, // usually either 4/3 or 16/9 -- tweak as needed
-		mute: true,
-		repeat: true,
-		width: $(window).width(), // no need to override
-		wrapperZIndex: 99,
-		playButtonClass: 'tubular-play',
-		pauseButtonClass: 'tubular-pause',
-		volumeUpClass: 'tubular-volume-up',
-		volumeDownClass: 'tubular-volume-down',
-		increaseVolumeBy: 10, // increment value; volume range is 1-100
-		*/
-	};
+    // プロダクトメニューのホバー処理
+    var dmenu = document.getElementById('dmenu');
+    var productBar = document.getElementById('productBar');
     
-    if(W > 768){
-//        $('#bgndVideo').tubular({
-//               videoId: '1f0yknwSDr8' 
-//         });
+    if (dmenu && productBar) {
+        dmenu.addEventListener('mouseover', function(e) {
+            productBar.classList.add('active');
+        });
+    }
+    
+    // ビデオ/メインコンテンツのホバー処理
+    var bgndVideo = document.getElementById('bgndVideo');
+    var mainCont = document.getElementById('mainCont');
+    
+    if (productBar) {
+        if (bgndVideo) {
+            bgndVideo.addEventListener('mouseover', function(e) {
+                productBar.classList.remove('active');
+            });
+        }
+        if (mainCont) {
+            mainCont.addEventListener('mouseover', function(e) {
+                productBar.classList.remove('active');
+            });
+        }
+    }
+    
+    var options = { 
+        videoId: '1f0yknwSDr8',
+        //videoId: 'ab0TSkLe-E0',
+        start: 3, 
+        muteButtonClass: 'tubular-mute',
         
-        $('#bgndVideo').tubular(options);
-    }
-    else{
-        $('#novideo').toggleClass('active');
-    }
-
+        /*
+        ratio: 16/9, // usually either 4/3 or 16/9 -- tweak as needed
+        mute: true,
+        repeat: true,
+        width: window.innerWidth || document.documentElement.clientWidth, // no need to override
+        wrapperZIndex: 99,
+        playButtonClass: 'tubular-play',
+        pauseButtonClass: 'tubular-pause',
+        volumeUpClass: 'tubular-volume-up',
+        volumeDownClass: 'tubular-volume-down',
+        increaseVolumeBy: 10, // increment value; volume range is 1-100
+        */
+    };
+    
+    //     if(W > 768){
+    // //        $('#bgndVideo').tubular({
+    // //               videoId: '1f0yknwSDr8' 
+    // //         });
+    //         
+    //         $('#bgndVideo').tubular(options);
+    //     }
+    //     else{
+    //         $('#novideo').toggleClass('active');
+    //     }
     
     ScrollValue();
     
-    $(document).on('click', '.menu-trigger', function(){
-        
-        $(this).toggleClass('active');
-        $('#sideBar').toggleClass('active');
-//        if(FLAG != true){GmenuOpen();}
-//        else{GmenuClose();}
- 
+    // メニュートリガーのクリック処理
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.menu-trigger')) {
+            var trigger = e.target.closest('.menu-trigger');
+            var sideBar = document.getElementById('sideBar');
+            
+            if (trigger) {
+                trigger.classList.toggle('active');
+            }
+            if (sideBar) {
+                sideBar.classList.toggle('active');
+            }
+            //        if(FLAG != true){GmenuOpen();}
+            //        else{GmenuClose();}
+        }
     });
     
-    
 });
 
-
-
-$(window).load(function(){
+// window.load イベント
+window.addEventListener('load', function(){
     
+    var bgndVideo = document.getElementById('bgndVideo');
+    if (bgndVideo) {
+        setTimeout(function() {
+            bgndVideo.classList.add('active');
+        }, 3000);
+    }
     
-    $('#bgndVideo').delay(3000).queue(function() {$(this).addClass('active').dequeue();});
+    var aboutSection = document.getElementById('ABOUT');
+    if (aboutSection) {
+        var boxes = aboutSection.querySelectorAll('.box');
+        boxes.forEach(function(box, index) {
+            setTimeout(function() {
+                box.classList.add('active');
+            }, 400 + (index * 100));
+        });
+    }
     
-if($('#ABOUT').length){
-    $('.box:nth-child(1)').delay(400).queue(function() {$(this).addClass('active').dequeue();});
-    $('.box:nth-child(2)').delay(500).queue(function() {$(this).addClass('active').dequeue();}); 
-    $('.box:nth-child(3)').delay(600).queue(function() {$(this).addClass('active').dequeue();}); 
-    $('.box:nth-child(4)').delay(700).queue(function() {$(this).addClass('active').dequeue();}); 
-    $('.box:nth-child(5)').delay(800).queue(function() {$(this).addClass('active').dequeue();}); 
-    $('.box:nth-child(6)').delay(900).queue(function() {$(this).addClass('active').dequeue();}); 
-}
-    
-if($('#ORDER').length){    
-    $('#ORDER #mainCont').delay(600).queue(function() {$(this).addClass('active').dequeue();});
-    
-    $('#ORDER #mainCont ul li:nth-child(1)').delay(800).queue(function() {$(this).addClass('active').dequeue();});
-    $('#ORDER #mainCont ul li:nth-child(2)').delay(900).queue(function() {$(this).addClass('active').dequeue();});
-    $('#ORDER #mainCont ul li:nth-child(3)').delay(1000).queue(function() {$(this).addClass('active').dequeue();});    
-    $('#ORDER #mainCont ul li:nth-child(4)').delay(1100).queue(function() {$(this).addClass('active').dequeue();});    
-    $('#ORDER #mainCont ul li:nth-child(5)').delay(1200).queue(function() {$(this).addClass('active').dequeue();});    
-    $('#ORDER #mainCont ul li:nth-child(6)').delay(1300).queue(function() {$(this).addClass('active').dequeue();});    
-    $('#ORDER #mainCont ul li:nth-child(7)').delay(1400).queue(function() {$(this).addClass('active').dequeue();});    
-}
+    var orderSection = document.getElementById('ORDER');
+    if (orderSection) {
+        var mainCont = orderSection.querySelector('#mainCont');
+        if (mainCont) {
+            setTimeout(function() {
+                mainCont.classList.add('active');
+            }, 600);
+        }
+        
+        var orderItems = orderSection.querySelectorAll('#mainCont ul li');
+        orderItems.forEach(function(item, index) {
+            setTimeout(function() {
+                item.classList.add('active');
+            }, 800 + (index * 100));
+        });
+    }
     
 });
-
-
-
 
 function ScrollValue(){
-     $(window).scroll(function () {
-        var ScrTop = $(document).scrollTop();
-        var h = window.innerHeight ? window.innerHeight: $(window).height();
+    window.addEventListener('scroll', function() {
+        var ScrTop = window.pageYOffset || document.documentElement.scrollTop;
+        var h = window.innerHeight || document.documentElement.clientHeight;
 
-        if (ScrTop >= h-50) {
-            $('h1').addClass('active');
-        }
-        else if(ScrTop < h){
-             $('h1').removeClass('active');
-        }
-    
+        var h1Elements = document.querySelectorAll('h1');
+        h1Elements.forEach(function(h1) {
+            if (ScrTop >= h - 50) {
+                h1.classList.add('active');
+            } else if (ScrTop < h) {
+                h1.classList.remove('active');
+            }
+        });
     });
 }
-
